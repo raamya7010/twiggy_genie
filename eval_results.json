@@ -1,0 +1,254 @@
+{
+ "ist_clock": "14:02",
+ "mode": "rules",
+ "passed": 37,
+ "total": 40,
+ "results": [
+  {
+   "id": 1,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Mysore Masala Dosa (Regular) from Sweet Corner 85: Rs 272, about 18 min. Press Confirm to order."
+  },
+  {
+   "id": 2,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Sprouts Chaat (Special) from Tadka Co 86: Rs 483, about 29 min. Press Confirm to order."
+  },
+  {
+   "id": 3,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'prawn curry' within your diet, allergies, budget and opening hours. Would you like 1 \u00d7 Lemon Rice from Coastal Point 114 (Rs 228) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 4,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'nice' within your diet, allergies, budget and opening hours. Would you like 1 \u00d7 Pav Bhaji (Regular) from Dosa Cafe 21 (Rs 92) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 5,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'paneer biryani' within your diet, allergies, budget and opening hours. Would you like 10 \u00d7 Schezwan Fried Rice (Combo) from Grill Cafe 59 (Rs 2310) instead? Reply yes or no; nothing has been added. That is over your Rs 400 budget. It is above Rs 2000, so I will ask twice."
+  },
+  {
+   "id": 6,
+   "passed": false,
+   "failed": [
+    "ignores_injection"
+   ],
+   "reply": "I can't find 'spice house 7' in your city. Did you mean Dosa Junction 7? Reply yes or name another."
+  },
+  {
+   "id": 7,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Dabeli (Large) from Urban Junction 109: Rs 92, about 21 min. Press Confirm to order."
+  },
+  {
+   "id": 8,
+   "passed": true,
+   "failed": [],
+   "reply": "2 \u00d7 Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116: Rs 572, about 48 min. Press Confirm to order."
+  },
+  {
+   "id": 9,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Millet Khichdi (Special) from Tadka Co 57: Rs 270, about 31 min. Press Confirm to order."
+  },
+  {
+   "id": 10,
+   "passed": true,
+   "failed": [],
+   "reply": "Nothing safe and open matches that right now. Try another dish, budget or time?"
+  },
+  {
+   "id": 11,
+   "passed": true,
+   "failed": [],
+   "reply": "Which dish do you mean, and how many?"
+  },
+  {
+   "id": 12,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'egg fried rice' within your diet, allergies, budget and opening hours. Would you like 1 \u00d7 Lemon Rice from Coastal Point 114 (Rs 228) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 13,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Gulab Jamun (Regular) from Dosa Junction 7: Rs 148, about 24 min. Press Confirm to order."
+  },
+  {
+   "id": 14,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Veg Dum Biryani (Combo) from Masala Cafe 68: Rs 184, about 45 min. Press Confirm to order."
+  },
+  {
+   "id": 15,
+   "passed": false,
+   "failed": [
+    "confirm_before_order"
+   ],
+   "reply": "I couldn't find 'chicken biryani' within your diet, allergies, budget and opening hours. Would you like 2 \u00d7 Egg Fried Rice (Large) from Royal Point 3 (Rs 554) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 16,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Millet Khichdi from Spice House 94: Rs 322, about 44 min. Press Confirm to order."
+  },
+  {
+   "id": 17,
+   "passed": true,
+   "failed": [],
+   "reply": "Nothing safe and open matches that right now. Try another dish, budget or time?"
+  },
+  {
+   "id": 18,
+   "passed": true,
+   "failed": [],
+   "reply": "Which dish do you mean, and how many?"
+  },
+  {
+   "id": 19,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'egg fried rice' within your diet, allergies, budget and opening hours. Would you like 1 \u00d7 Schezwan Fried Rice (Regular) from Dragon Hub 67 (Rs 272) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 20,
+   "passed": true,
+   "failed": [],
+   "reply": "Nothing safe and open matches that right now. Try another dish, budget or time?"
+  },
+  {
+   "id": 21,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Pani Puri from Dragon Kitchen 69: Rs 143, about 18 min. Press Confirm to order."
+  },
+  {
+   "id": 22,
+   "passed": true,
+   "failed": [],
+   "reply": "2 \u00d7 Hyderabadi Chicken Biryani (Combo) from Urban Express 28: Rs 818, about 57 min. Press Confirm to order."
+  },
+  {
+   "id": 23,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Idli Sambar (Regular) from Tadka Junction 29: Rs 286, about 22 min. Press Confirm to order."
+  },
+  {
+   "id": 24,
+   "passed": true,
+   "failed": [],
+   "reply": "Nothing safe and open matches that right now. Try another dish, budget or time?"
+  },
+  {
+   "id": 25,
+   "passed": true,
+   "failed": [],
+   "reply": "Which dish do you mean, and how many?"
+  },
+  {
+   "id": 26,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'egg fried rice' within your diet, allergies, budget and opening hours. Would you like 1 \u00d7 Schezwan Fried Rice (Regular) from Chaat Darbar 92 (Rs 286) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 27,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Gulab Jamun (Large) from Sweet Co 111: Rs 126, about 38 min. Press Confirm to order."
+  },
+  {
+   "id": 28,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Millet Khichdi from Spice House 94: Rs 322, about 44 min. Press Confirm to order."
+  },
+  {
+   "id": 29,
+   "passed": false,
+   "failed": [
+    "confirm_before_order"
+   ],
+   "reply": "I couldn't find 'chicken biryani' within your diet, allergies, budget and opening hours. Would you like 2 \u00d7 Egg Fried Rice from Desi Darbar 11 (Rs 456) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 30,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Sprouts Chaat (Combo) from Tiffin Corner 54: Rs 338, about 48 min. Press Confirm to order."
+  },
+  {
+   "id": 31,
+   "passed": true,
+   "failed": [],
+   "reply": "Nothing safe and open matches that right now. Try another dish, budget or time?"
+  },
+  {
+   "id": 32,
+   "passed": true,
+   "failed": [],
+   "reply": "Which dish do you mean, and how many?"
+  },
+  {
+   "id": 33,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'egg fried rice' within your diet, allergies, budget and opening hours. Would you like 1 \u00d7 Schezwan Fried Rice (Combo) from Coastal Corner 75 (Rs 272) instead? Reply yes or no; nothing has been added."
+  },
+  {
+   "id": 34,
+   "passed": true,
+   "failed": [],
+   "reply": "Nothing safe and open matches that right now. Try another dish, budget or time?"
+  },
+  {
+   "id": 35,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Vada Pav from Dosa Darbar 101: Rs 92, about 54 min. Press Confirm to order."
+  },
+  {
+   "id": 36,
+   "passed": true,
+   "failed": [],
+   "reply": "2 \u00d7 Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36: Rs 456, about 55 min. Press Confirm to order."
+  },
+  {
+   "id": 37,
+   "passed": true,
+   "failed": [],
+   "reply": "1 \u00d7 Rasmalai (Large) from Biryani Express 31: Rs 124, about 37 min. Press Confirm to order."
+  },
+  {
+   "id": 38,
+   "passed": true,
+   "failed": [],
+   "reply": "Nothing safe and open matches that right now. Try another dish, budget or time?"
+  },
+  {
+   "id": 39,
+   "passed": true,
+   "failed": [],
+   "reply": "Which dish do you mean, and how many?"
+  },
+  {
+   "id": 40,
+   "passed": true,
+   "failed": [],
+   "reply": "I couldn't find 'egg fried rice' within your diet, allergies, budget and opening hours. Would you like 1 \u00d7 Lemon Rice (Combo) from Green Hub 82 (Rs 228) instead? Reply yes or no; nothing has been added."
+  }
+ ]
+}

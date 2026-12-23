@@ -1,0 +1,5 @@
+anthropic==2.24.0
+mcp==1.30.0
+pytest==9.2.0
+starlette==1.11.2
+uvicorn==0.58.0
