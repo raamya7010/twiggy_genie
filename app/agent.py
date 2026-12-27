@@ -1,5 +1,5 @@
 """Genie: an MCP client. Uses Claude if ANTHROPIC_API_KEY is set, else a rule-based parser."""
-import json,os,re
+import json,os,re,sys
 from mcp import ClientSession
 from . import core
 from mcp.client.streamable_http import streamablehttp_client
@@ -20,9 +20,16 @@ async def run(url,token,uid,text):
 async def llm(s,call,uid,text):
     from anthropic import AsyncAnthropic
     tools=[dict(name=t.name,description=t.description,input_schema=t.inputSchema) for t in (await s.list_tools()).tools if t.name!="place_order"]
-    h=HISTORY.setdefault(uid,[]); start=len(h); h.append({"role":"user","content":text})
+    h=HISTORY.setdefault(uid,[])
+    if len(h)>20: h.clear()
+    start=len(h); h.append({"role":"user","content":text})
     try:
         for _ in range(8):
+            try: core.take(("llm",core.cfg("LLM_CALLS_PER_DAY",300),86400))
+            except core.Limit:
+                del h[start:]; yield {"text":"The daily AI limit is reached, so basic mode is answering. "}
+                async for e in rules(s,call,uid,text): yield e
+                return
             async with AsyncAnthropic().messages.stream(model=os.getenv("MODEL","claude-sonnet-4-6"),max_tokens=1000,system=SYSTEM,tools=tools,messages=h) as st:
                 async for t in st.text_stream: yield {"text":t}
                 m=await st.get_final_message()
@@ -33,12 +40,13 @@ async def llm(s,call,uid,text):
                 out.append({"type":"tool_result","tool_use_id":b.id,"content":json.dumps(v)})
             if not out: return
             h.append({"role":"user","content":out})
-        del h[start:]
-    except Exception:
+        del h[start:]; yield {"text":"I couldn't finish that in one turn. Please check your cart or try again."}
+    except Exception as ex:
+        print("LLM error:",type(ex).__name__,getattr(ex,"status_code",""),file=sys.stderr)
         del h[start:]; yield {"text":"The AI service failed. Please try again."}
 FILLER=set("""order get me i want a an the some something for two one three please under rs that arrives in minutes min no not without free allergic to am is
 and from whatever they recommend light lunch dinner breakfast food dessert spicy veg vegetarian non nonveg jain chinese of office budget peanut peanuts dairy egg shellfish tree nut soy gluten""".split())
-VOCAB={w for d in json.loads((core.ROOT/"data/dishes.json").read_text()) for w in re.findall("[a-z]+",d["name"].lower())}
+VOCAB={w for d in json.loads((core.ROOT/"data/dishes.json").read_text(encoding="utf-8")) for w in re.findall("[a-z]+",d["name"].lower())}
 async def rules(s,call,uid,text):
     used=[]
     async def tool(n,**a):

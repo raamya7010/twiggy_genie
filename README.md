@@ -29,3 +29,14 @@ Push to GitHub, then New > Blueprint (render.yaml). Enter `ANTHROPIC_API_KEY`. S
 **Storage:** the free plan's disk is wiped on restart or redeploy, so accounts and orders are lost. To keep them, use a paid instance, attach a persistent disk at `/var/data` and set `DB=/var/data/twiggy.db`.
 
 See TEST_REPORT.md for results and limitations.
+
+## Request limits
+| Variable | Default |
+|---|---|
+| `CHAT_PER_MIN` / `CHAT_PER_DAY` (per user) | 5 / 30 |
+| `CHAT_GLOBAL_PER_MIN` / `CHAT_GLOBAL_PER_DAY` | 20 / 200 |
+| `LLM_CALLS_PER_DAY` (all Claude API calls) | 300, then basic mode |
+| `SIGNUPS_PER_IP_HOUR` / `SIGNUPS_PER_DAY` | 5 / 50 |
+| `MAX_USERS` | 500 |
+
+Counters live in SQLite, so a restart resets them. Set a spend limit in the Anthropic console as the hard cap.

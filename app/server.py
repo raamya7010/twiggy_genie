@@ -44,17 +44,17 @@ def api(path,method,fn,public=False):
             b=await req.json() if method=="POST" else dict(req.query_params)
             out=fn(u,b,req)
             return out if isinstance(out,StreamingResponse) else JSONResponse(out)
-        except core.Err as e: return JSONResponse({"error":str(e)},401 if str(e)=="Unauthorized" else 400)
+        except core.Err as e: return JSONResponse({"error":str(e)},429 if isinstance(e,core.Limit) else 401 if str(e)=="Unauthorized" else 400)
         except (KeyError,TypeError,ValueError,AttributeError): return JSONResponse({"error":"Invalid input"},400)
     app.router.routes.append(Route(path,h,methods=[method]))
 def chat(u,b,req):
-    token=req.headers["authorization"][7:]; url=f"http://127.0.0.1:{os.getenv('PORT','8000')}/mcp"; text=str(b["message"])[:1000]
+    core.chat_allowed(u); token=req.headers["authorization"][7:]; url=f"http://127.0.0.1:{os.getenv('PORT','8000')}/mcp"; text=str(b["message"])[:1000]
     async def gen():
         async for e in agent.run(url,token,u,text): yield f"data: {json.dumps(e)}\n\n"
     return StreamingResponse(gen(),media_type="text/event-stream")
 def ip(r): return r.headers.get("x-forwarded-for","").split(",")[-1].strip() or (r.client.host if r.client else "local")
 def signup(u,b,r):
-    core.throttle("reg:"+ip(r),20); return {"token":core.register(**b)}
+    core.signup_allowed(ip(r)); return {"token":core.register(**b)}
 api("/api/register","POST",signup,True)
 api("/api/login","POST",lambda u,b,r:{"token":core.login(b["name"],b["password"],ip(r))},True)
 api("/api/restaurants","GET",lambda u,b,r:core.restaurants(u,b.get("cuisine","")))

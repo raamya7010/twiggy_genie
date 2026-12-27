@@ -19,3 +19,7 @@ def test_injection_not_exposed():
 def test_mcp_token_cannot_approve():
     u=user("appr")
     with pytest.raises(core.Err): core.auth(core.mcp_token(u),web=True)
+def test_add_allergens_persists_without_stricter_diet():
+    u=user("alg1",diet="veg")
+    assert core.set_prefs(u,add_allergens=["peanut"])["allergens"]==["peanut"]
+    assert core.set_prefs(u,diet="veg",add_allergens=["dairy"])["allergens"]==["dairy","peanut"]

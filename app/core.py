@@ -18,9 +18,9 @@ def seed():
         create table if not exists cart(uid int,did text,qty int,primary key(uid,did));
         create table if not exists conf(token text primary key,uid int,snap,expires real,used int default 0);
         create table if not exists o(id integer primary key,uid int,snap,total int,eta int,created real,cancelled int default 0);""")
-        for x in json.loads((ROOT/"data/restaurants.json").read_text()):
+        for x in json.loads((ROOT/"data/restaurants.json").read_text(encoding="utf-8")):
             c.execute("insert or replace into r values(?,?,?,?,?,?,?,?,?)",[x[k] for k in("id","name","city","cuisine","lat","lng","rating","open_hours","is_open")])
-        for x in json.loads((ROOT/"data/dishes.json").read_text()):
+        for x in json.loads((ROOT/"data/dishes.json").read_text(encoding="utf-8")):
             c.execute("insert or replace into d values(?,?,?,?,?,?,?,?,?,?)",(x["id"],x["restaurant_id"],x["name"],x["veg_type"],x["jain_friendly"],x["spice_level"],json.dumps(x["allergens"]),x["price"],x["prep_minutes"],x["rating"]))
 def _hash(p,s): return hashlib.pbkdf2_hmac("sha256",p.encode(),s.encode(),200_000).hex()
 def _sha(t): return hashlib.sha256(t.encode()).hexdigest()
@@ -32,9 +32,25 @@ def mcp_token(uid): return db().execute("select token from u where id=?",(uid,))
 def rotate_mcp(uid):
     with db() as c: c.execute("update u set token=? where id=?",(secrets.token_urlsafe(32),uid))
     return {"mcp_token":mcp_token(uid)}
+class Limit(Err): pass
+def cfg(name,default): return int(os.getenv(name,default))
+def take(*rules):
+    """Atomic: every (key,limit,seconds) must have room, else nothing is counted."""
+    with db() as c:
+        c.execute("begin immediate"); c.execute("create table if not exists f(k,at real)"); now=time.time()
+        for k,n,w in rules:
+            c.execute("delete from f where k=? and at<?",(k,now-w))
+            if c.execute("select count(*) from f where k=?",(k,)).fetchone()[0]>=n: raise Limit("Request limit reached. Please try again later")
+        c.executemany("insert into f values(?,?)",[(k,now) for k,_,_ in rules])
+def signup_allowed(ip):
+    if db().execute("select count(*) from u").fetchone()[0]>=cfg("MAX_USERS",500): raise Limit("Registration is closed: account limit reached")
+    take((f"reg:{ip}",cfg("SIGNUPS_PER_IP_HOUR",5),3600),("reg:all",cfg("SIGNUPS_PER_DAY",50),86400))
+def chat_allowed(uid):
+    take((f"cm:{uid}",cfg("CHAT_PER_MIN",5),60),(f"cd:{uid}",cfg("CHAT_PER_DAY",30),86400),
+         ("chat:min",cfg("CHAT_GLOBAL_PER_MIN",20),60),("chat:day",cfg("CHAT_GLOBAL_PER_DAY",200),86400))
 def throttle(key,limit,add=True,window=900):
     with db() as c:
-        c.execute("create table if not exists f(k,at real)"); c.execute("delete from f where at<?",(time.time()-window,))
+        c.execute("create table if not exists f(k,at real)"); c.execute("delete from f where k=? and at<?",(key,time.time()-window))
         if c.execute("select count(*) from f where k=?",(key,)).fetchone()[0]>=limit: raise Err("Too many attempts. Try again in 15 minutes")
         if add: c.execute("insert into f values(?,?)",(key,time.time()))
 def creds(name,password):
@@ -89,7 +105,8 @@ def set_prefs(uid,diet=None,add_allergens=(),max_total=None):
     if set(add_allergens)-ALLERGENS or diet not in (None,*DIETS): raise Err("Unknown diet or allergen")
     if diet:
         rank={"jain":3,"veg":2,"egg":1,"nonveg":0}
-        if rank[diet]>rank[p["diet"]]: p["diet"]=diet; p["allergens"]=sorted(set(p["allergens"])|set(add_allergens))
+        if rank[diet]>rank[p["diet"]]: p["diet"]=diet
+    if add_allergens: p["allergens"]=sorted(set(p["allergens"])|set(add_allergens))
     if max_total is not None: p["max_total"]=max_total if max_total>0 else None
     with db() as c: c.execute("update u set profile=? where id=?",(json.dumps(p),uid))
     return p

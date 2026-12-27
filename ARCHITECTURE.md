@@ -21,3 +21,4 @@
 - Above Rs 2000, the second confirmation is enforced by `/api/approve` (browser session), not by client flags.
 - Every MCP tool returns a strict Pydantic model (extra fields forbidden).
 - Failed logins and registrations are rate limited. MCP tokens can be rotated. The page cannot be framed.
+- Chat, AI-call and signup limits are atomic SQLite counters (core.take). Chat history is capped.
